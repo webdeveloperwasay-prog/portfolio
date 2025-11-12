@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Abdul Wasay — Web Developer</title>
+
+  <!-- Rounded UI Sans (Rubik) -->
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <meta name="description" content="Abdul Wasay — Web Developer specializing in performance, accessibility and clean system architecture.">
+
+  <style>
+    /* ---------- Design tokens ---------- */
+    :root{
+      --bg: #ffffff;
+      --surface: #f6f7fb;
+      --text: #0b1220;
+      --muted: #5b6672;
+      --accent: #2563eb; /* blue accent */
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(15,23,42,0.06);
+      --glass: rgba(255,255,255,0.6);
+      --container: 1100px;
+      --gap: 28px;
+    }
+
+    /* dark theme tokens */
+    .theme-dark{
+      --bg: #071028;
+      --surface: #0c1726;
+      --text: #e6eef6;
+      --muted: #9fb0c8;
+      --accent: #3b82f6;
+      --glass: rgba(10,16,26,0.5);
+    }
+
+    /* ---------- Base ---------- */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Rubik',system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container{max-width:var(--container);margin:0 auto;padding:28px}
+
+    /* ---------- Header / Nav (rounded pill style) ---------- */
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:80;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0.14));
+      border-bottom: 1px solid rgba(15,23,36,0.04);
+    }
+    .theme-dark .site-header{
+      background: linear-gradient(180deg, rgba(10,12,18,0.45), rgba(10,12,18,0.12));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{
+      font-weight:600;
+      letter-spacing:0.2px;
+      text-decoration:none;
+      color:var(--text);
+      font-size:18px;
+      padding:12px 8px;
+    }
+
+    nav.nav{display:flex;gap:10px;align-items:center}
+    nav.nav a{
+      text-decoration:none;
+      color:var(--muted);
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:500;
+      font-size:14px;
+    }
+    nav.nav a:hover{color:var(--text);background:var(--glass)}
+    nav.nav a.active{color:var(--accent);background:rgba(37,99,235,0.06);}
+
+    /* ---------- Theme Toggle (pill slider) ---------- */
+    .theme-toggle{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:transparent;border:0;padding:6px;
+    }
+    .toggle-pill{
+      --w:46px;
+      --h:26px;
+      width:var(--w);
+      height:var(--h);
+      background:linear-gradient(180deg, rgba(0,0,0,0.04), rgba(0,0,0,0.02));
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      padding:3px;
+      position:relative;
+      transition:background 200ms ease;
+    }
+    .theme-dark .toggle-pill{
+      background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    }
+    .toggle-knob{
+      width:20px;height:20px;border-radius:50%;
+      background:white;box-shadow:0 6px 14px rgba(16,24,40,0.12);
+      transform:translateX(0);transition:transform 220ms cubic-bezier(.2,.9,.2,1);
+    }
+    .theme-dark .toggle-knob{ transform:translateX(20px); background:var(--accent); }
+
+    /* ---------- Hero (diagonal gradient) ---------- */
+    .hero{
+      padding:72px 0 56px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.07) 0%, rgba(99,102,241,0.03) 30%, rgba(255,255,255,0) 60%);
+    }
+    .theme-dark .hero{
+      background: linear-gradient(135deg, rgba(59,130,246,0.06) 0%, rgba(59,130,246,0.02) 30%, rgba(0,0,0,0) 60%);
+    }
+
+    .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center}
+    .hero-copy h1{font-size:44px;margin:0 0 12px;line-height:1.02}
+    .hero-copy .accent{color:var(--accent)}
+    .lead{color:var(--muted);font-size:17px;margin-bottom:18px;max-width:62ch}
+
+    .cta-row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;text-decoration:none;border:1px solid transparent;font-weight:600}
+    .btn.primary{background:linear-gradient(180deg,var(--accent),color-mix(in srgb, var(--accent) 80%, black 5%));color:white;box-shadow:var(--shadow)}
+    .btn.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--text)}
+
+    /* ---------- Card on the right ---------- */
+    .hero-card{display:flex;align-items:center;justify-content:center}
+    .card-surface{width:100%;max-width:420px;padding:22px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+    .stack-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 14px}
+    .stack-list li{background:rgba(0,0,0,0.04);padding:6px 10px;border-radius:999px;font-size:13px;color:var(--text)}
+
+    .visual-sample{font-weight:600;font-size:14px;color:var(--muted)}
+
+    /* ---------- Sections ---------- */
+    .section{padding:56px 0}
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+
+    .project{background:var(--surface);padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+    .project h3{margin:0 0 8px}
+
+    .contact-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(180deg, rgba(37,99,235,0.04), rgba(37,99,235,0.01));padding:22px;border-radius:12px}
+    .theme-dark .contact-cta{background:linear-gradient(180deg, rgba(59,130,246,0.03), rgba(59,130,246,0.01))}
+
+    /* ---------- Footer ---------- */
+    .site-footer{border-top:1px solid rgba(15,23,36,0.04);padding:20px 0;margin-top:40px}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .footer-inner small{color:var(--muted)}
+
+    /* ---------- Utilities & Responsive ---------- */
+    @media (max-width:980px){
+      .hero-grid{grid-template-columns:1fr;gap:22px;padding-top:44px}
+      .card-surface{max-width:100%}
+      .header-inner{padding:6px 0}
+    }
+
+    @media (max-width:560px){
+      .brand{font-size:16px}
+      .hero-copy h1{font-size:28px}
+      .lead{font-size:15px}
+      nav.nav a{padding:6px 8px;font-size:13px}
+      .toggle-pill{--w:40px;--h:22px}
+    }
+
+    /* focus */
+    :focus{outline:3px solid rgba(37,99,235,0.14);outline-offset:3px}
+  </style>
+</head>
+<body class="theme-light">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Abdul Wasay</a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="active" href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="acknowledgement.html">Acknowledgement</a>
+      </nav>
+
+      <!-- Theme toggle pill -->
+      <div class="theme-toggle" aria-hidden="false">
+        <button id="themeToggle" class="toggle-pill" aria-label="Toggle theme" role="switch" aria-checked="false" title="Toggle theme">
+          <span class="toggle-knob" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>
+            <span style="display:block;color:var(--muted);font-weight:500;font-size:14px;margin-bottom:6px">Hello — I'm</span>
+            <span class="accent">Abdul Wasay</span> — Web Developer.
+          </h1>
+
+          <p class="lead">
+            Specializing in performance, accessibility, and clean system architecture — I build fast, resilient web products and interfaces that scale.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn primary" href="#projects">View projects</a>
+            <a class="btn ghost" href="about.html">About me</a>
+            <a class="btn ghost" href="contact.html">Hire me</a>
+          </div>
+
+          <p style="margin-top:18px;color:var(--muted);font-size:13px">Stack: <strong>HTML</strong> • <strong>CSS</strong> • <strong>Vanilla JS</strong> • Accessibility • Performance</p>
+        </div>
+
+        <aside class="hero-card" aria-hidden="false">
+          <div class="card-surface" role="region" aria-label="Skills & samples">
+            <ul class="stack-list" aria-hidden="true">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>Performance</li>
+              <li>Accessibility</li>
+            </ul>
+
+            <div class="visual-sample">Clean components • Small payload • Strong UX</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section container">
+      <h2 style="margin-top:0">Selected projects</h2>
+      <div class="projects-grid" aria-live="polite">
+        <article class="project" tabindex="0">
+          <h3>Responsive Dashboard</h3>
+          <p>Semantic HTML, progressive enhancement, and optimized rendering for complex data views.</p>
+        </article>
+
+        <article class="project" tabindex="0">
+          <h3>Marketing Site</h3>
+          <p>Pixel-accurate responsive landing pages with accessible forms and great Core Web Vitals scores.</p>
+        </article>
+
+        <article class="project" tabindex="0">
+          <h3>Component Library</h3>
+          <p>Reusable, accessible components with clear tokens for scale and maintainability.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section container contact-cta" aria-hidden="false">
+      <div>
+        <h3 style="margin:0 0 6px">Work together?</h3>
+        <p style="margin:0;color:var(--muted)">If you need a front-end that performs and lasts, let's chat.</p>
+      </div>
+      <div>
+        <a class="btn primary" href="contact.html">Contact</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <small>© <span id="year"></span> Abdul Wasay — Web Developer</small>
+      <div style="font-size:14px;color:var(--muted)"><a href="#" style="color:var(--muted);text-decoration:none">GitHub</a> &nbsp;•&nbsp; <a href="#" style="color:var(--muted);text-decoration:none">LinkedIn</a></div>
+    </div>
+  </footer>
+
+  <script>
+    /**********************
+     * Theme toggle logic *
+     **********************/
+    (function(){
+      const THEME_KEY = 'site-theme-v1'; // persistent across pages
+      const body = document.body;
+      const toggle = document.getElementById('themeToggle');
+      const knob = toggle.querySelector('.toggle-knob');
+      const yearEls = [document.getElementById('year')];
+
+      // set year
+      const y = new Date().getFullYear();
+      yearEls.forEach(el => el && (el.textContent = y));
+
+      // apply stored theme or default to light
+      function applyTheme(theme){
+        if(theme === 'dark'){
+          body.classList.add('theme-dark');
+          body.classList.remove('theme-light');
+          toggle.setAttribute('aria-checked','true');
+          // ensure knob position (CSS handles transform using body class)
+        } else {
+          body.classList.remove('theme-dark');
+          body.classList.add('theme-light');
+          toggle.setAttribute('aria-checked','false');
+        }
+      }
+
+      // read stored
+      const stored = localStorage.getItem(THEME_KEY);
+      if(stored === 'dark' || stored === 'light'){
+        applyTheme(stored);
+      } else {
+        // default = light (as you requested)
+        applyTheme('light');
+      }
+
+      // click handler to toggle and persist
+      toggle.addEventListener('click', function(){
+        const isDark = body.classList.contains('theme-dark');
+        const next = isDark ? 'light' : 'dark';
+        applyTheme(next);
+        try{ localStorage.setItem(THEME_KEY, next); }catch(e){}
+      });
+
+      // keyboard accessibility
+      toggle.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault(); toggle.click();
+        }
+      });
+
+      // mark active nav link (best-effort based on filename)
+      (function markActive(){
+        const navLinks = document.querySelectorAll('nav.nav a');
+        const current = location.pathname.split('/').pop() || 'index.html';
+        navLinks.forEach(a => {
+          try{
+            const href = a.getAttribute('href');
+            if(href === current || (href === 'index.html' && current === '')) a.classList.add('active');
+            else a.classList.remove('active');
+          }catch(e){}
+        });
+      })();
+    })();
+  </script>
+</body>
+</html>
